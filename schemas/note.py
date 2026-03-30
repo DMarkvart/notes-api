@@ -9,9 +9,10 @@ class Tag(str, Enum):
 
 
 class NoteCreate(BaseModel):
-    title: str = Field(..., min_length=1)
-    content: str = Field(..., min_length=1)
-    tag: Tag
+    title: str = Field(min_length=1, max_length=50)
+    content: str = Field(min_length=1, max_length=500)
+
+    tag: Tag | None = None
 
     @field_validator('title', 'content')
     @classmethod
@@ -26,4 +27,4 @@ class NoteResponse(BaseModel):
     id: int
     title: str
     content: str
-    tag: Tag
+    tag: Tag | None = None
