@@ -6,17 +6,17 @@ from services.note_service import (get_note_by_id, get_all_notes, update_note,
 router = APIRouter(prefix="/notes", tags=["notes"])
 
 
-@router.get("/notes/{note_id}", response_model=NoteResponse, status_code=status.HTTP_200_OK)
+@router.get("/{note_id}", response_model=NoteResponse, status_code=status.HTTP_200_OK)
 def get_note(note_id: int) -> NoteResponse:
     note = get_note_by_id(note_id)
     if not note:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Note not found")
     return note
 
 
 @router.get("", response_model=list[NoteResponse], status_code=status.HTTP_200_OK)
-def get_all() -> list[NoteResponse]:
-    return get_all_notes()
+def get_all(tag: str | None = None) -> list[NoteResponse]:
+    return get_all_notes(tag=tag)
 
 
 @router.post("", response_model=NoteResponse, status_code=status.HTTP_201_CREATED)

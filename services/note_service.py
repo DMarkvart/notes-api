@@ -12,8 +12,10 @@ def create_note(data: dict) -> dict:
     return note
 
 
-def get_all_notes() -> list[dict]:
+def get_all_notes(tag: str | None = None) -> list[dict]:
     notes = load()
+    if tag is not None:
+        notes =[n for n in notes if n.get('tag') == tag]
     return list(notes.values())
 
 
