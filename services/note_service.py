@@ -10,3 +10,35 @@ def create_note(data: dict) -> dict:
 
     save(notes)
     return note
+
+
+def get_all_notes() -> list[dict]:
+    notes = load()
+    return list(notes.values())
+
+
+def get_note_by_id(note_id: int) -> dict | None:
+    notes = load()
+
+    if not note_id in notes:
+        return None
+    return notes[note_id]
+
+
+def update_note(note_id: int, date: dict) -> dict | None:
+    notes = load()
+    if not note_id in notes:
+        return None
+    notes[note_id] = {"id": note_id, **date}
+    save(notes)
+
+    return notes.get(note_id)
+
+
+def delete_note(note_id: int) -> bool:
+    notes = load()
+    if not note_id in notes:
+        return False
+    del notes[note_id]
+
+    return True
