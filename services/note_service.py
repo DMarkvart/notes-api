@@ -13,25 +13,25 @@ def create_note(data: dict) -> dict:
 
 
 def get_all_notes(tag: str | None = None) -> list[dict]:
-    notes = load()
+    notes = list(load().values())
     if tag is not None:
-        notes =[n for n in notes if n.get('tag') == tag]
-    return list(notes.values())
+        notes = [n for n in notes if n.get('tag') == tag]
+    return notes
 
 
 def get_note_by_id(note_id: int) -> dict | None:
     notes = load()
 
-    if not note_id in notes:
+    if note_id not in notes:
         return None
     return notes[note_id]
 
 
-def update_note(note_id: int, date: dict) -> dict | None:
+def update_note(note_id: int, data: dict) -> dict | None:
     notes = load()
-    if not note_id in notes:
+    if note_id not in notes:
         return None
-    notes[note_id] = {"id": note_id, **date}
+    notes[note_id] = {"id": note_id, **data}
     save(notes)
 
     return notes.get(note_id)
@@ -39,8 +39,9 @@ def update_note(note_id: int, date: dict) -> dict | None:
 
 def delete_note(note_id: int) -> bool:
     notes = load()
-    if not note_id in notes:
+    if note_id not in notes:
         return False
     del notes[note_id]
+    save(notes)
 
     return True
